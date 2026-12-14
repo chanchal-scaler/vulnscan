@@ -1,8 +1,10 @@
 # Status and backlog
 
-Last updated 2026-11-11. Update this file whenever the deployment or the code's capabilities change. IDs for the live deployment are in `deploy/terraform/ENVIRONMENT.local.md`, and scan results stay on the instance. Neither goes in this repo.
+Last updated 2026-12-14. Update this file whenever the deployment or the code's capabilities change. IDs for the live deployment are in `deploy/terraform/ENVIRONMENT.local.md`, and scan results stay on the instance. Neither goes in this repo.
 
 ## Deployed
+
+> **Taken down on 2026-12-14.** Every AWS resource was destroyed, and nothing runs now. The reports volume held one run of one repo. It was copied to the owner's machine first, and every file was checked against its checksum. The rest of this section describes the deployment as it was. To bring it back, see [deploy/README.md](../deploy/README.md#deploy). It starts empty: the tokens must be set again and `vulnscan-build` run.
 
 - **Where:** one t3.large Spot instance (x86_64, Amazon Linux 2023) in the staging AWS account, us-west-2a, in its own subnet of a reused, otherwise empty VPC. Created by `deploy/terraform`; state is on the operator's machine.
 - **What's running:** the image is built on the instance from `main` of the public GitHub repo, by `vulnscan-build`.

@@ -11,7 +11,7 @@ vulnscan is a Python CLI that scans one GitHub repo for security issues:
 - `vulnscan purge scan|validate|fix` deletes a stage's results, and the later stages', from a repo's run folders. It never touches GitHub.
 - Re-runs of `validate` and `fix` start from scratch: validate replaces the scan's earlier results, and fix updates the PRs an earlier run opened (branches are named after stage-1 ids).
 
-It runs as a proof of concept on one EC2 Spot instance in a staging AWS account, with each scan in a throwaway Docker container.
+It runs as a proof of concept on one EC2 Spot instance in a staging AWS account, with each scan in a throwaway Docker container. **That deployment was taken down on 2026-12-14** ([docs/status.md](docs/status.md)), so nothing runs on AWS now.
 
 ## Read before changing anything
 

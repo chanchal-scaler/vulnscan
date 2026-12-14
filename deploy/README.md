@@ -110,3 +110,8 @@ To read results, list the open critical and high findings, or copy a report to y
 - **Spot interruptions:** the instance stops and restarts by itself. Don't start it by hand. A scan running at that moment needs re-running.
 - **Changing `instance_type` or the Spot settings** replaces the instance (the reports volume is kept). If the new type has no Spot capacity, the apply retries for a long time; see [docs/operations.md](../docs/operations.md#troubleshooting).
 - **Troubleshooting:** see [docs/operations.md](../docs/operations.md#troubleshooting).
+- **Taking it down:** a plain `terraform destroy` stops partway, because detaching the reports volume stops the instance, which a cancelled Spot request doesn't allow. And cancelling the request is needed, so a persistent one can't relaunch the instance. Do it in this order:
+  1. Copy the reports off ([docs/operations.md](../docs/operations.md#copy-a-report-to-your-machine)). They're deleted with the volume.
+  2. `aws ec2 cancel-spot-instance-requests` for the instance's Spot request.
+  3. `aws ec2 terminate-instances`, and wait until it's terminated.
+  4. `terraform destroy`.
